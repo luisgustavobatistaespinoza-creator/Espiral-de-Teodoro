@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espiral de Teodoro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>Espiral de Teodoro</h1>
+            <p>Visualización interactiva de la construcción geométrica</p>
+        </header>
+
+        <main class="main-content">
+            <div class="canvas-wrapper">
+                <canvas id="spiralCanvas"></canvas>
+                <div id="tooltip" class="tooltip hidden"></div>
+            </div>
+
+            <aside class="sidebar">
+                <div class="canvas-controls-sidebar">
+                    <button id="btnAnimate" class="btn primary">Animar Construcción</button>
+                    <button id="btnDownload" class="btn secondary">Descargar PNG</button>
+                </div>
+
+                <div class="control-panel">
+                    <h2>Controles</h2>
+
+                    <div class="control-group">
+                        <label for="sliderCount">Número de triángulos: <span id="valCount">17</span></label>
+                        <input type="range" id="sliderCount" min="1" max="50" value="17">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="sliderScale">Tamaño (Escala): <span id="valScale">50</span>x</label>
+                        <input type="range" id="sliderScale" min="10" max="150" value="50">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="sliderSpeed">Velocidad de Animación: <span id="valSpeed">Media</span></label>
+                        <input type="range" id="sliderSpeed" min="1" max="5" value="3">
+                    </div>
+                </div>
+
+                <div class="data-panel">
+                    <h2>Información Matemática</h2>
+                    <div class="table-container">
+                        <table id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th># (<var>n</var>)</th>
+                                    <th>Cateto</th>
+                                    <th>Hipotenusa</th>
+                                    <th>Decimal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Las filas se generarán dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
